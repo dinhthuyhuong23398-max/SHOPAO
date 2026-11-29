@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Layout from '../../layouts/Layout.astro';
+import KakaoLink from '../../components/KakaoLink';
 import { settings } from '../../lib/catalog';
 import { locales, text } from '../../lib/i18n';
 import type { Locale } from '../../lib/types';
@@ -45,10 +46,9 @@ const portraits = examples.flatMap(([name, ko, en]) => {
         '카카오톡으로 반려동물 사진과 원하시는 그림 스타일이나 크기를 보내주시면 견적을 안내해 드립니다.',
         'Send us a photo on KakaoTalk along with any preferences for style or size, and we’ll reply with a quote.'
       )}</p>
-      <a class="button primary" href={settings.kakao} target="_blank" rel="noopener noreferrer">
-        {text(lang, '카카오톡으로 견적 문의', 'Request a quote on KakaoTalk')}
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div class="portrait-contact">
+        <KakaoLink href={settings.kakao} label={text(lang, '카카오톡으로 견적 문의', 'Request a quote on KakaoTalk')} />
+      </div>
     </div>
   </section>
 
@@ -97,9 +97,8 @@ const portraits = examples.flatMap(([name, ko, en]) => {
     margin-top: 10px;
   }
 
-  .button {
+  .portrait-contact {
     margin-top: 26px;
-    text-align: start;
   }
 
   .portrait-gallery {
@@ -139,5 +138,6 @@ const portraits = examples.flatMap(([name, ko, en]) => {
 
   @media (max-width: 560px) {
     .portrait-grid { grid-template-columns: minmax(0, 1fr); }
+    figure img { aspect-ratio: auto; }
   }
 </style>

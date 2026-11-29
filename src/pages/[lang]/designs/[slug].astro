@@ -3,6 +3,7 @@ import {sitePath} from '../../../lib/paths';
 import Layout from '../../../layouts/Layout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import DesignPosts from '../../../components/DesignPosts.astro';
+import KakaoLink from '../../../components/KakaoLink';
 import {getCatalog,designs,settings} from '../../../lib/catalog';
 import {priceLabel} from '../../../lib/shop';
 import {text,locales,categoryNames} from '../../../lib/i18n';
@@ -135,7 +136,10 @@ const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => 
         </div>
         <dl class="product-info-grid">
           <div><dt>{text(lang, '디자인', 'Design')}</dt><dd>{pName}</dd></div>
-          <div><dt>{text(lang, '소재 / 컬러 상담', 'Fabric & color consultation')}</dt><dd>{productFabrics.map(fabric => fabric ? (fabric.name[lang] || fabric.name.en || fabric.name.ko) : '').filter(Boolean).join(' · ')}</dd></div>
+          <div>
+            <dt>{isLinen ? text(lang, '소재', 'Fabric') : text(lang, '소재 / 컬러 상담', 'Fabric & color consultation')}</dt>
+            <dd>{isLinen ? text(lang, '100% 천연 린넨', '100% natural linen') : productFabrics.map(fabric => fabric ? (fabric.name[lang] || fabric.name.en || fabric.name.ko) : '').filter(Boolean).join(' · ')}</dd>
+          </div>
           <div><dt>{text(lang, '제작 방식', 'Production')}</dt><dd>{isLinen ? text(lang, '기성복', 'Ready to wear') : text(lang, '맞춤 제작', 'Made to measure')}</dd></div>
           <div><dt>{text(lang, '가격', 'Price')}</dt><dd>{priceLabel(product, lang)}</dd></div>
         </dl>
@@ -145,12 +149,7 @@ const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => 
           <span class="eyebrow">{text(lang, '상담 채널', 'CONTACT CHANNELS')}</span>
           <p>{text(lang, '사이즈, 컬러와 제작 가능 여부를 미셸에게 직접 상담해 주세요.', 'Ask Michelle directly about sizing, color and availability.')}</p>
         </div>
-        <div class="product-contact-bars">
-          <a class="product-contact-channel kakao-channel" href={settings.kakao} target="_blank" rel="noopener noreferrer" aria-label="KakaoTalk" title="KakaoTalk">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-            <span><b>KakaoTalk</b><small>Contact Michelle</small></span><strong>↗</strong>
-          </a>
-        </div>
+        <KakaoLink href={settings.kakao} label={text(lang, '카카오톡 상담', 'Chat on KakaoTalk')} fullWidth />
       </section>
       <details class="product-details">
         <summary>{isLinen ? text(lang, '린넨 기성복 사이즈 & 관리 안내', 'Ready-to-wear size & care guide') : text(lang,'사이즈 맞춤 제작 안내','Made-to-measure details')} <span>+</span></summary>

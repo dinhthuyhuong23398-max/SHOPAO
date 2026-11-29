@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ProposalInput } from '../lib/proposal-document';
 import { proposalImages, type ProposalImage } from '../lib/proposal-image';
 import { text } from '../lib/i18n';
+import KakaoLink from './KakaoLink';
 
 export default function ProposalDelivery({ input, message }: { input: ProposalInput; message: string }) {
   const { lang, catalog } = input;
@@ -65,18 +66,11 @@ export default function ProposalDelivery({ input, message }: { input: ProposalIn
         </figure>)}
       </div>}
       <div className="proposal-action-buttons">
-        <a className="button secondary full-width flex-center-btn social-logo-button" aria-label="KakaoTalk" title="KakaoTalk" href={catalog.kakao} target="_blank" rel="noopener noreferrer">
-          <svg className="kakao-logo-svg small" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-          <span>{text(lang, '카카오톡으로 전송', 'Open KakaoTalk')} ↗</span>
-        </a>
+        <KakaoLink href={catalog.kakao} label={text(lang, '카카오톡 열기', 'Open KakaoTalk')} fullWidth />
       </div>
       <p className="field-hint">{text(lang, '저장한 이미지를 대화창에 첨부해 직접 전송해 주세요. 여러 장이면 모두 첨부해 주세요.', 'Attach and send the saved images yourself. If there is more than one page, include every image.')}</p>
       <p className="form-status" role="status">{status}</p>
       <p className="field-hint">{text(lang, '대화창이 열리지 않나요? 프로필의 메시지 버튼을 눌러 주세요. 카카오톡 로그인이 필요할 수 있어요.', 'If the conversation does not open, use the Message button on Michelle’s profile. KakaoTalk may ask you to sign in.')}</p>
-      <a className="text-link flex-center-link" href={catalog.kakao} target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-        <span>KakaoTalk ↗</span>
-      </a>
       <p className="field-hint">{text(lang, '이미지에는 입력한 치수와 메모가 포함돼요. 사진과 컬러칩은 참고용이며, 최종 색상은 미셸과 확인해 주세요.', 'Images include your measurements and notes. Photos and swatches are references; confirm the final shade with Michelle.')}</p>
     </aside>
     <details className="proposal-text proposal-text-fallback">

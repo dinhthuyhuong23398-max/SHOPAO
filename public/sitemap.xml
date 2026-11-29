@@ -37,6 +37,24 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://michellestore.com/ko/pet-portraits/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/pet-portraits/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/pet-portraits/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/pet-portraits/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/en/pet-portraits/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/pet-portraits/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/pet-portraits/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/pet-portraits/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://michellestore.com/ko/selections/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/selections/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/selections/" />
@@ -73,24 +91,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://michellestore.com/ko/wardrobe-3d/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/wardrobe-3d/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/wardrobe-3d/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/wardrobe-3d/" />
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://michellestore.com/en/wardrobe-3d/</loc>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/wardrobe-3d/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/wardrobe-3d/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/wardrobe-3d/" />
-    <lastmod>2026-10-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://michellestore.com/ko/privacy/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/privacy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/privacy/" />
@@ -109,6 +109,24 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://michellestore.com/ko/designs/cowl-neck-cami-slip-dress/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/cowl-neck-cami-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/cowl-neck-cami-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/cowl-neck-cami-slip-dress/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/en/designs/cowl-neck-cami-slip-dress/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/cowl-neck-cami-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/cowl-neck-cami-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/cowl-neck-cami-slip-dress/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://michellestore.com/ko/designs/minimal-cowl-neck-slip-dress/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/minimal-cowl-neck-slip-dress/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/minimal-cowl-neck-slip-dress/" />
@@ -123,6 +141,42 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/minimal-cowl-neck-slip-dress/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/minimal-cowl-neck-slip-dress/" />
     <lastmod>2026-10-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/ko/designs/straight-cut-silk-slip-dress/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/straight-cut-silk-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/straight-cut-silk-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/straight-cut-silk-slip-dress/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/en/designs/straight-cut-silk-slip-dress/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/straight-cut-silk-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/straight-cut-silk-slip-dress/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/straight-cut-silk-slip-dress/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/ko/designs/cowl-neck-flare-sleeve-silk-top/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://michellestore.com/en/designs/cowl-neck-flare-sleeve-silk-top/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://michellestore.com/ko/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://michellestore.com/en/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://michellestore.com/ko/designs/cowl-neck-flare-sleeve-silk-top/" />
+    <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

@@ -7,6 +7,7 @@ import type {Locale} from '../lib/types';
 import {text} from '../lib/i18n';
 import {settings} from '../lib/catalog';
 import FloatingWidgets from '../components/FloatingWidgets';
+import KakaoLink from '../components/KakaoLink';
 interface Props { lang:Locale; title?:string; description?:string; notFound?:boolean; }
 const { lang, title = 'Michelle Store', description, notFound = false } = Astro.props;
 const fullTitle = title === 'Michelle Store'
@@ -15,8 +16,9 @@ const fullTitle = title === 'Michelle Store'
 const fullDescription = description || text(lang, '미셸 스토어 - 프리미엄 수저우 실크 & 루비 실크 100% 맞춤 제작. 고객님의 신체 치수에 맞춰 정교하게 제작되는 오뜨 꾸뛰르 사이즈 맞춤 실크 컬렉션.', 'Michelle Store - Bespoke silk collection made with premium synthetic-blend fabric in Suzhou and Ruby ranges. Made to your unique measurements with personalized atelier tailoring.');
 const isNotFound = notFound === true;
 const path = isNotFound ? '/' : routePath(Astro.url.pathname).replace(/^\/(ko|en)(?=\/|$)/,'') || '/';
+const localizedPath = (locale: Locale) => sitePath(`/${locale}${path}`);
 const siteOrigin = Astro.site?.origin || 'https://michellestore.com';
-const canonicalUrl = new URL(sitePath(`/${lang}${path === '/' ? '' : path}`), siteOrigin);
+const canonicalUrl = new URL(localizedPath(lang), siteOrigin);
 const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toString();
 ---
 <!doctype html>
@@ -29,12 +31,12 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
     <meta name="description" content={fullDescription} />
     <meta name="keywords" content={text(lang, '미셸 스토어, 사이즈 맞춤 실크, 수저우 실크, 루비 실크, 실크 드레스, 실크 블라우스, 맞춤 원피스, Michelle Store, 실크 슬립 드레스', 'Michelle Store, bespoke silk, made to measure silk, suzhou silk, ruby silk, custom silk dress, luxury silk tailoring')} />
     <meta name="author" content="Michelle Store" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={isNotFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     
     <!-- Canonical & Alternate Hreflang URLs (Google Multi-lingual SEO Standard) -->
-    <link rel="canonical" href={canonicalUrl} />
-    {!notFound && (
+    {!isNotFound && (
       <>
+        <link rel="canonical" href={canonicalUrl} />
         <link rel="alternate" hreflang="ko" href={new URL(sitePath(`/ko${path}`), siteOrigin)} />
         <link rel="alternate" hreflang="en" href={new URL(sitePath(`/en${path}`), siteOrigin)} />
         <link rel="alternate" hreflang="x-default" href={new URL(sitePath(`/ko${path}`), siteOrigin)} />
@@ -109,7 +111,7 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
         <a href={sitePath(`/${lang}/#care-guide`)}>{text(lang,'관리 가이드','Care guide')}</a>
       </nav>
       <div class="header-search-bar" id="headerSearchBar">
-        <div class="header-search-form" id="headerSearchForm" role="search">
+        <form class="header-search-form" role="search" action={sitePath(`/${lang}/#collection`)}>
           <svg class="header-search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -117,27 +119,27 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
           <input 
             type="search" 
             id="headerSearchInput" 
+            name="q"
+            aria-label={text(lang, '디자인 검색', 'Search designs')}
             class="header-search-input" 
             placeholder={text(lang, '디자인·품번(ML-01) 검색...', 'Search designs (ML-01)...')} 
             autocomplete="off" 
           />
-          <button type="button" id="headerClearBtn" class="header-clear-btn" aria-label="Clear search" hidden>✕</button>
-        </div>
+          <button type="button" id="headerClearBtn" class="header-clear-btn" aria-label={text(lang, '검색어 지우기', 'Clear search')} hidden>✕</button>
+        </form>
       </div>
       <div class="header-tools">
         <div class="language-switch" aria-label="Language">
-          <a data-language href={sitePath(`/ko${path}`)} lang="ko" aria-current={lang==='ko'?'page':undefined}>KR</a>
+          <a data-language href={localizedPath('ko')} lang="ko" aria-current={lang==='ko'?'page':undefined}>KR</a>
           <span>/</span>
-          <a data-language href={sitePath(`/en${path}`)} lang="en" aria-current={lang==='en'?'page':undefined}>EN</a>
+          <a data-language href={localizedPath('en')} lang="en" aria-current={lang==='en'?'page':undefined}>EN</a>
         </div>
               </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="site-footer">
       <div class="footer-top"><div><span class="eyebrow light">MICHELLE STORE</span><p class="footer-statement">Made for <em>you.</em></p></div><div class="footer-message"><p>{text(lang,'미셸의 디자인, 내가 고른 컬러.\n내 치수에 맞춰 제작하는 한 벌.','Michelle’s designs. Your chosen color.\nMade to your measurements.')}</p><div class="footer-social-links">
-          <a class="social-logo-link kakao-logo-link" href={settings.kakao} target="_blank" rel="noopener noreferrer" aria-label="KakaoTalk" title="KakaoTalk">
-            <svg class="social-icon-svg kakao-icon-svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-          </a>
+          <KakaoLink href={settings.kakao} label={text(lang, '카카오톡 상담', 'Chat on KakaoTalk')} />
         </div></div></div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} Michelle Store</span><span>{text(lang,'사이즈 맞춤 제작 · 최종 가격은 상담 후 안내','Made to measure · Final pricing confirmed in consultation')}</span><a href={sitePath(`/${lang}/privacy/`)}>{text(lang,'저장 정보 안내','Your saved information')}</a></div>
     </footer>
@@ -156,36 +158,24 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
       const headerClearBtn = document.getElementById('headerClearBtn');
 
       if (headerSearchInput) {
-        headerSearchInput.addEventListener('input', () => {
+        const syncSearch = () => {
           const val = headerSearchInput.value;
           if (headerClearBtn) headerClearBtn.hidden = !val;
           window.dispatchEvent(new CustomEvent('michelle:search-input', { detail: { query: val } }));
-        });
-
-        const performSearchSubmit = () => {
-          const val = headerSearchInput.value.trim();
-          const currentPath = window.location.pathname;
-          const isHome = currentPath.endsWith('/ko/') || currentPath.endsWith('/en/') || currentPath.endsWith('/ko') || currentPath.endsWith('/en') || currentPath === '/';
-          if (isHome) {
-            const coll = document.getElementById('collection');
-            coll?.scrollIntoView({ behavior: 'smooth' });
-          } else {
-            const lang = document.documentElement.lang || 'ko';
-            window.location.href = `/${lang}/?q=${encodeURIComponent(val)}#collection`;
-          }
         };
+        headerSearchInput.addEventListener('input', syncSearch);
+        if (headerClearBtn) headerClearBtn.hidden = !headerSearchInput.value;
 
-        headerSearchInput.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            performSearchSubmit();
-          }
+        headerSearchInput.form?.addEventListener('submit', event => {
+          const collection = document.getElementById('collection');
+          if (!collection) return;
+          event.preventDefault();
+          collection.scrollIntoView({ behavior: 'smooth' });
         });
 
         headerClearBtn?.addEventListener('click', () => {
           headerSearchInput.value = '';
-          headerClearBtn.hidden = true;
-          window.dispatchEvent(new CustomEvent('michelle:search-input', { detail: { query: '' } }));
+          syncSearch();
           headerSearchInput.focus();
         });
       }

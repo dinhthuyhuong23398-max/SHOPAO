@@ -10,7 +10,6 @@ const staticPages = [
   { path: 'pet-portraits', priority: '0.8', changefreq: 'monthly' },
   { path: 'selections', priority: '0.8', changefreq: 'weekly' },
   { path: 'proposal', priority: '0.8', changefreq: 'weekly' },
-  { path: 'wardrobe-3d', priority: '0.8', changefreq: 'weekly' },
   { path: 'privacy', priority: '0.3', changefreq: 'monthly' }
 ];
 

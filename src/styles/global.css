@@ -3419,23 +3419,9 @@
   .silk-color-chip{width:28px;height:28px;flex-basis:28px}
 }
 
-/* Contact-first product pages */
-.product-contact-panel{margin-top:30px;padding:24px;background:#edeee5;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.product-contact-panel>p{max-width:520px;margin:10px 0 18px;color:var(--muted);font-size:12px;line-height:1.9}
-.product-contact-icons{display:flex;gap:10px}
-.product-contact-icon,.social-logo-link{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ink);border-radius:50%;background:transparent;transition:background .2s,color .2s,transform .2s}
-.product-contact-icon:hover,.social-logo-link:hover{background:var(--green);color:#fff;transform:translateY(-2px)}
-.product-contact-icon svg,.social-logo-link svg{width:21px;height:21px}
-.social-logo-button{justify-content:center!important;padding:12px!important}
-.social-logo-button .platform-button-icon{width:22px;height:22px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:540px){
-  .product-contact-panel{padding:20px}
-  .product-contact-panel>p{font-size:11px}
-  .product-contact-icon{width:42px;height:42px}
-}
 
-/* Product-page information and horizontal social contact bars */
+/* Product information and contact */
 .product-info-panel{margin-top:28px;padding:22px 24px;background:#fff;border:1px solid var(--line)}
 .product-info-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:13px;border-bottom:1px solid var(--line)}
 .product-info-code{font:10px/1.2 Arial,sans-serif;letter-spacing:.14em;color:var(--muted)}
@@ -3446,53 +3432,102 @@
 .product-contact-panel{margin-top:16px;padding:22px 24px;background:#edeee5;border:1px solid var(--line)}
 .product-contact-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:14px}
 .product-contact-heading>p{max-width:430px;margin:0;color:var(--muted);font-size:11px;line-height:1.7}
-.product-contact-bars{display:flex;flex-direction:column;gap:8px}
-.product-contact-channel{display:flex;align-items:center;gap:14px;min-height:58px;padding:10px 14px;border:1px solid rgba(38,44,37,.25);background:#fff;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
-.product-contact-channel:hover{transform:translateX(3px);box-shadow:0 7px 18px rgba(36,52,28,.12);background:var(--green);color:#fff}
-.product-contact-channel svg{width:25px;height:25px;flex:0 0 25px}
-.product-contact-channel>span{display:flex;flex-direction:column;gap:1px;min-width:0}
-.product-contact-channel b{font-size:12px;font-weight:600;letter-spacing:.03em}
-.product-contact-channel small{font:10px/1.3 Arial,sans-serif;opacity:.72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.product-contact-channel strong{margin-left:auto;font-size:17px;font-weight:400;line-height:1}
-.product-contact-channel.instagram-channel{border-left:4px solid #d63384}
-.product-contact-channel.threads-channel{border-left:4px solid #111}
 @media(max-width:700px){
   .product-info-panel,.product-contact-panel{padding:18px 16px}
   .product-info-grid{grid-template-columns:1fr}
   .product-info-grid>div{grid-template-columns:118px minmax(0,1fr);gap:10px}
   .product-contact-heading{display:block;margin-bottom:12px}
   .product-contact-heading>p{margin-top:7px;font-size:10px}
-  .product-contact-channel{min-height:56px;padding:9px 12px}
 }
 @media(max-width:380px){
   .product-info-grid>div{grid-template-columns:1fr;gap:3px}
-  .product-contact-channel{gap:11px}
 }
 
-/* Center the floating contact/tracking dock without scroll listeners. */
-.floating-action-dock{
-  top:50%;
-  right:18px;
-  bottom:auto;
-  transform:translateY(-50%);
-  gap:12px;
-  contain:layout paint;
+.detail-photograph { min-width: 0; }
+
+.kakao-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 8px 16px 8px 9px;
+  border: 1px solid #e3c25c;
+  border-radius: 12px;
+  background: #fff1ae;
+  color: #302519;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: start;
+  transition: background .2s, border-color .2s, box-shadow .2s;
 }
-@media(max-width:540px){
-  .floating-action-dock{
-    top:50%;
-    right:max(8px, env(safe-area-inset-right));
-    bottom:auto;
-    transform:translateY(-50%);
-    gap:9px;
+
+.kakao-link:hover {
+  border-color: #ccac42;
+  background: #ffe981;
+  box-shadow: 0 4px 12px #44311525;
+}
+
+.kakao-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.kakao-link-icon {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+  border-radius: 9px;
+  background: #fee500;
+}
+
+.kakao-link-label { flex: 1; }
+.kakao-link-arrow { flex: 0 0 auto; font-size: 16px; }
+.tracking-notice .kakao-link { margin-top: 12px; }
+
+.floating-action-dock {
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  gap: 10px;
+}
+
+.kakao-link-dock {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fee500;
+  box-shadow: 0 4px 16px #30251935;
+}
+
+.kakao-link-dock .kakao-link-icon { background: transparent; padding: 3px; }
+
+.floating-btn:focus-visible .floating-tooltip,
+.kakao-link-dock:hover .floating-tooltip,
+.kakao-link-dock:focus-visible .floating-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 640px) {
+  .floating-action-dock {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 8px;
   }
-  .floating-btn{width:46px;height:46px}
-  .floating-btn-instagram .instagram-logo-svg{width:23px;height:23px}
-  .floating-btn-tracking .tracking-icon-svg{width:20px;height:20px}
+
+  .kakao-link-dock { width: 46px; height: 46px; min-height: 46px; }
+  .floating-btn { width: 46px; height: 46px; }
+  .floating-tooltip { right: 54px; }
+  .site-footer { padding-bottom: 76px; }
 }
-@media(max-width:380px){
-  .floating-action-dock{right:max(6px, env(safe-area-inset-right));gap:8px}
-  .floating-btn{width:42px;height:42px}
+
+@media (prefers-reduced-motion: reduce) {
+  .kakao-link, .floating-tooltip { transition: none; }
 }
 
 /* Use the store green for every product price. */

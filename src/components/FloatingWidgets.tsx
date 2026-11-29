@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { Locale } from '../lib/types';
 import { text } from '../lib/i18n';
+import KakaoLink from './KakaoLink';
 
 interface FloatingWidgetsProps {
   lang: Locale;
@@ -73,7 +74,7 @@ const normalizeOrderRecord = (record: Record<string, any>): OrderItem => ({
 
 export default function FloatingWidgets({
   lang,
-  kakaoUrl = 'http://qr.kakao.com/talk/E40GykPMudmlMfg.KH2yVKrSgYw-',
+  kakaoUrl,
   orderApiUrl = '',
   sheetId = '1E2ywyOPViJ73f5JrSzYRDQcQNaHOD5FrvCwHojrSb1s'
 }: FloatingWidgetsProps) {
@@ -339,19 +340,7 @@ export default function FloatingWidgets({
     <>
       {/* 1. FLOATING DOCK */}
       <aside className="floating-action-dock" aria-label="Quick Actions">
-        {/* Button 1: KakaoTalk */}
-        <a
-          href={kakaoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="floating-btn floating-btn-kakao"
-          aria-label={text(lang, '카카오톡 상담', 'Chat on KakaoTalk')}
-        >
-          <span className="floating-tooltip">
-            {text(lang, '카카오톡으로 문의하기', 'Contact us on KakaoTalk')}
-          </span>
-          <svg className="kakao-logo-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-        </a>
+        <KakaoLink href={kakaoUrl} label={text(lang, '카카오톡 상담', 'Chat on KakaoTalk')} dock />
 
         {/* Button 2: Order Tracking */}
         <button
@@ -425,16 +414,7 @@ export default function FloatingWidgets({
               {trackingError && (
                 <div className="tracking-notice warning">
                   <p>{trackingError}</p>
-                  <a
-                    href={kakaoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="button secondary small-btn"
-                  >
-                    <svg className="platform-button-icon kakao-inline-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-                    <span>{text(lang, '카카오톡으로 직접 문의하기', 'Ask Michelle on KakaoTalk')}</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
+                  <KakaoLink href={kakaoUrl} label={text(lang, '카카오톡으로 직접 문의하기', 'Ask Michelle on KakaoTalk')} />
                 </div>
               )}
 
@@ -569,16 +549,7 @@ export default function FloatingWidgets({
                       'Your order has been recorded into Michelle Store’s management sheet. You can track progress anytime with the Order Tracking button on the right.')}
                   </p>
                   <div className="success-actions">
-                    <a
-                      href={kakaoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="button primary full-width"
-                    >
-                      <svg className="platform-button-icon kakao-inline-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.477 3 2 6.58 2 11c0 2.85 1.87 5.35 4.7 6.78L5.5 22l5.1-3.2c.46.07.93.1 1.4.1 5.523 0 10-3.58 10-8S17.523 3 12 3z"/></svg>
-                      <span>{text(lang, '카카오톡으로 주문 확인 메시지 보내기', 'Confirm with Michelle on KakaoTalk')}</span>
-                      <span aria-hidden="true">↗</span>
-                    </a>
+                    <KakaoLink href={kakaoUrl} label={text(lang, '카카오톡으로 주문 확인 메시지 보내기', 'Confirm with Michelle on KakaoTalk')} fullWidth />
                     <button
                       type="button"
                       className="button secondary full-width"
