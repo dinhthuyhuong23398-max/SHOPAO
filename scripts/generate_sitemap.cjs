@@ -7,6 +7,7 @@ const TODAY = new Date().toISOString().split('T')[0];
 const staticPages = [
   { path: '', priority: '1.0', changefreq: 'daily' },
   { path: 'fabrics', priority: '0.9', changefreq: 'weekly' },
+  { path: 'pet-portraits', priority: '0.8', changefreq: 'monthly' },
   { path: 'selections', priority: '0.8', changefreq: 'weekly' },
   { path: 'proposal', priority: '0.8', changefreq: 'weekly' },
   { path: 'wardrobe-3d', priority: '0.8', changefreq: 'weekly' },

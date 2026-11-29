@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { settings } from '../../lib/catalog';
+import { locales, text } from '../../lib/i18n';
+import type { Locale } from '../../lib/types';
+
+export function getStaticPaths() {
+  return locales.map(lang => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const title = text(lang, '반려동물 맞춤 초상화', 'Custom pet portraits');
+const description = text(lang,
+  '보내주신 사진을 바탕으로 반려동물의 모습을 손으로 그려 드려요.',
+  'Commission a hand-painted portrait of your pet from a favorite photo.'
+);
+
+const images = import.meta.glob<ImageMetadata>('../../../assets/pet-portraits/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const examples = [
+  ['cat-in-flower-garden', '꽃밭 속 고양이와 나비', 'Cat and butterfly in a flower garden'],
+  ['wide-eyed-cat', '두 앞발을 모은 큰 눈의 고양이', 'Wide-eyed cat resting on its front paws'],
+  ['ginger-watercolor', '수채화로 그린 주황색 고양이', 'Watercolor portrait of a ginger cat'],
+  ['black-cat-in-bloom', '꽃 사이로 얼굴을 내민 검은 고양이', 'Black cat peeking out from a field of flowers'],
+  ['cat-in-patterned-scarf', '무늬가 있는 스카프를 쓴 고양이', 'Tabby cat wearing a patterned scarf'],
+  ['royal-cat', '왕관과 파란 망토를 두른 고양이', 'Cat wearing a crown and blue cloak'],
+  ['ginger-cat-in-green-scarf', '초록색 스카프를 쓴 주황색 고양이', 'Ginger cat wearing a green scarf'],
+] as const;
+const portraits = examples.flatMap(([name, ko, en]) => {
+  const src = images[`../../../assets/pet-portraits/${name}.webp`];
+  return src ? [{ src, caption: text(lang, ko, en) }] : [];
+});
+---
+
+<Layout lang={lang} title={title} description={description}>
+  <section class="portrait-intro section-wrap" aria-labelledby="portrait-title">
+    <div class="portrait-copy">
+      <h1 id="portrait-title">{title}</h1>
+      <p>{description}</p>
+      <p>{text(lang,
+        '카카오톡으로 반려동물 사진과 원하시는 그림 스타일이나 크기를 보내주시면 견적을 안내해 드립니다.',
+        'Send us a photo on KakaoTalk along with any preferences for style or size, and we’ll reply with a quote.'
+      )}</p>
+      <a class="button primary" href={settings.kakao} target="_blank" rel="noopener noreferrer">
+        {text(lang, '카카오톡으로 견적 문의', 'Request a quote on KakaoTalk')}
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  {portraits.length > 0 && (
+    <section class="portrait-gallery section-wrap" aria-labelledby="portrait-gallery-title">
+      <h2 id="portrait-gallery-title">{text(lang, '작품 예시', 'Sample portraits')}</h2>
+      <div class="portrait-grid">
+        {portraits.map(({ src, caption }) => (
+          <figure>
+            <a href={src.src} target="_blank" rel="noopener noreferrer">
+              <Image src={src} alt={caption} widths={[360, 560, 800]} sizes="(max-width: 560px) 92vw, (max-width: 900px) 45vw, 30vw" format="webp" loading="lazy" />
+            </a>
+          </figure>
+        ))}
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .portrait-intro {
+    margin-block: clamp(28px, 5vw, 72px);
+    background: #eeeee3;
+    padding: clamp(32px, 7vw, 88px) clamp(20px, 5vw, 64px);
+    text-align: center;
+  }
+
+  .portrait-copy {
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 64px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    text-wrap: balance;
+  }
+
+  p {
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+
+  .button {
+    margin-top: 26px;
+    text-align: start;
+  }
+
+  .portrait-gallery {
+    margin-block: 0 clamp(40px, 8vw, 100px);
+  }
+
+  h2 {
+    font-size: clamp(25px, 3vw, 36px);
+    margin-bottom: 18px;
+  }
+
+  .portrait-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 26px);
+  }
+
+  figure {
+    margin: 0;
+    background: #eeeee3;
+  }
+
+  figure a {
+    display: block;
+  }
+
+  figure img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  @media (max-width: 900px) {
+    .portrait-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 560px) {
+    .portrait-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

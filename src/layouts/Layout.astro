@@ -103,6 +103,7 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
       <nav class="main-nav" aria-label={text(lang,'메인 메뉴','Main navigation')}>
         <a href={sitePath(`/${lang}/#collection`)}>{text(lang,'컬렉션','Collection')}</a>
         <a href={sitePath(`/${lang}/?q=linen#collection`)} data-nav-linen>{text(lang,'린넨','Linen')}</a>
+        <a href={sitePath(`/${lang}/pet-portraits/`)} aria-current={path === '/pet-portraits/' ? 'page' : undefined}>{text(lang,'반려동물 초상화','Pet portraits')}</a>
         <a href={sitePath(`/${lang}/fabrics/`)}>{text(lang,'실크 & 컬러','silk & color')}</a>
         <a href={sitePath(`/${lang}/#how-it-works`)}>{text(lang,'사이즈 맞춤 안내','Made to measure')}</a>
         <a href={sitePath(`/${lang}/#care-guide`)}>{text(lang,'관리 가이드','Care guide')}</a>
