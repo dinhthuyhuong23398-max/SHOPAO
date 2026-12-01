@@ -33,20 +33,7 @@ const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => 
       "@type": "Brand",
       "name": "Michelle Store"
     },
-    "material": isLinen ? "100% Premium Natural Linen" : "premium synthetic-blend silk (Suzhou / Ruby)",
-    "offers": {
-      "@type": "Offer",
-      "url": new URL(Astro.url.pathname, Astro.site || 'https://michellestore.com').toString(),
-      "priceCurrency": "KRW",
-      "price": product.priceMin || 0,
-      "priceValidUntil": "2027-12-31",
-      "availability": "https://schema.org/InStock",
-      "itemCondition": "https://schema.org/NewCondition",
-      "seller": {
-        "@type": "Organization",
-        "name": "Michelle Store"
-      }
-    }
+    "material": isLinen ? "100% Premium Natural Linen" : "premium synthetic-blend silk (Suzhou / Ruby)"
   })} />
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",

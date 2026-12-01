@@ -1,3 +1,4 @@
+import KakaoLink from './KakaoLink';
 import {sitePath} from '../lib/paths';
 import {useEffect,useState} from 'react';
 import type {Catalog,Product,Locale,FabricId} from '../lib/types';
@@ -140,7 +141,6 @@ export default function ProductCustomizer({product,catalog,lang}:{product:Produc
     }catch{setSaved(false);setMessage(text(lang,'수량 또는 선택 개수를 확인해 주세요. (아이템 50개, 각 수량 99개까지)','Please check your selection size (up to 50 items, 99 pieces each).'));}
   }
 
-  const isOrderReady = isLinen ? ready : (ready && !!fabricId);
   const isSaveReady = isLinen ? (ready && !saved) : (ready && !!fabricId && !!colorId && !saved);
 
   return <form className="customizer" onSubmit={save}>
@@ -323,38 +323,8 @@ export default function ProductCustomizer({product,catalog,lang}:{product:Produc
 
     {/* Buttons Stack */}
     <div className="customizer-buttons-stack">
-      <button 
-        type="button" 
-        className="button order-now-btn full-width" 
-        disabled={!isOrderReady}
-        onClick={() => {
-          const detailFabric = isLinen ? '100% Premium Natural Linen' : (fabricId === 'ruby' ? 'Premium synthetic-blend silk (Ruby)' : 'Premium synthetic-blend silk (Suzhou)');
-          const detailColor = isLinen 
-            ? (selectedLinenColorName || text(lang, '기본 색상', 'Standard Color'))
-            : (colorId === 'consult' ? text(lang, '상담 후 결정', 'Consultation') : (color?.name[lang] || colorId));
-          const detailNote = isLinen ? `[Size: ${selectedSize}${selectedLinenColorName ? ` · Color: ${selectedLinenColorName}` : ''}] ${note}`.trim() : note;
-
-          window.dispatchEvent(new CustomEvent('michelle:open-order', {
-            detail: {
-              product,
-              fabricId: isLinen ? 'linen' : fabricId,
-              fabricName: detailFabric,
-              colorId: detailColor,
-              itemDetails: `${product.id} · ${product.name[lang] || product.name.en} · ${detailFabric} · ${detailColor} · x${quantity}`,
-              size: isLinen ? selectedSize : undefined,
-              quantity,
-              note: detailNote
-            }
-          }));
-        }}
-      >
-        <svg className="order-button-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M6 8h12l1 13H5L6 8Z" />
-          <path d="M9 8a3 3 0 0 1 6 0" />
-        </svg>
-        <span>{text(lang, '바로 주문하기 (배송 정보 입력)', 'Order Now (Delivery Form)')}</span>
-        <span className="button-arrow" aria-hidden="true">↗</span>
-      </button>
+      <KakaoLink href={catalog.kakao} label={text(lang,'카카오톡으로 상담하기','Consult on KakaoTalk')} fullWidth />
+      <p className="field-hint">{text(lang,'선택을 저장하고 제안서를 만들어 상담 시 전달해 주세요.','Save your selections and prepare a proposal to share during your consultation.')}</p>
       <button className="button secondary full-width" disabled={!isSaveReady} type="submit">
         {saved?text(lang,'선택에 저장됨','Added to selections'):editId?text(lang,'선택 수정하기','Update selection'):text(lang,'나의 선택에 담기','Add to my selections')}<span>{saved?'✓':'+'}</span>
       </button>

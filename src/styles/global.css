@@ -3205,81 +3205,6 @@
   border-color: var(--green);
 }
 
-/* Korean-first order tracking: compact, readable, and mobile-safe. */
-.tracking-modal .modal-title-group h3 {
-  letter-spacing: -0.02em;
-}
-
-.tracking-modal .tracking-search-form label {
-  line-height: 1.5;
-}
-
-.tracking-modal .order-status-card {
-  padding: 16px;
-}
-
-.tracking-modal .order-card-top {
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.tracking-modal .tracking-code-highlight {
-  border: 1px solid #e5d3ad;
-  background: #fff8e8;
-}
-
-@media (max-width: 540px) {
-  .tracking-modal .modal-header,
-  .tracking-modal .modal-body {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  .tracking-modal .search-input-group {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .tracking-modal .search-input-group input {
-    min-width: 0;
-    padding: 12px;
-  }
-
-  .tracking-modal .search-input-group .button {
-    min-width: 72px;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .tracking-modal .order-card-content .info-row {
-    display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-    gap: 8px;
-  align-items: start;
-  }
-
-  .tracking-modal .order-card-content .info-label {
-    width: auto;
-  }
-
-.tracking-modal .order-card-content .info-val {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  white-space: normal;
-  line-height: 1.55;
-}
-
-.tracking-modal .info-row-details {
-  padding-top: 7px;
-  border-top: 1px solid #f0ebdf;
-}
-
-.tracking-modal .order-card-content b {
-  overflow-wrap: anywhere;
-}
-}
-
 @media (max-width: 540px) {
   .silk-chart-gallery {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3305,100 +3230,6 @@
     font-size: 10px;
   }
 }
-
-/* Clear platform branding and a stronger primary order action. */
-.platform-button-icon,
-.order-button-icon {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  vertical-align: middle;
-}
-
-.button.primary.order-submit-button,
-.order-now-btn {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  font-weight: 700 !important;
-  letter-spacing: .025em;
-  box-shadow: 0 8px 22px rgba(94, 63, 28, .22), inset 0 1px rgba(255,255,255,.28);
-}
-
-.button.primary.order-submit-button {
-  min-height: 60px;
-  background: linear-gradient(135deg, #c9a46d, #a87940) !important;
-  border-color: #a87940 !important;
-  color: #fff !important;
-  font-size: 14px;
-}
-
-.order-now-btn {
-  min-height: 62px;
-  background: linear-gradient(135deg, #d6b47f, #b47d43) !important;
-  border-color: #a87940 !important;
-  color: #fff !important;
-  font-size: 14px;
-}
-
-.button.primary.order-submit-button:hover:not(:disabled),
-.order-now-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: saturate(1.08) brightness(1.04);
-  box-shadow: 0 11px 26px rgba(94, 63, 28, .28), inset 0 1px rgba(255,255,255,.35);
-}
-
-.button.primary.order-submit-button:active:not(:disabled),
-.order-now-btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.button-arrow {
-  font-size: 18px;
-  line-height: 1;
-}
-
-.social-pill,
-.success-actions .button,
-.tracking-notice .button {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-@media (max-width: 540px) {
-  .button.primary.order-submit-button,
-  .order-now-btn {
-    min-height: 58px;
-    font-size: 12px;
-    padding-inline: 12px;
-  }
-
-  .platform-button-icon,
-  .order-button-icon {
-    width: 17px;
-    height: 17px;
-  }
-}
-
-/* Keep every customer-facing order field readable on desktop too. */
-.tracking-modal .order-card-content .info-val {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  word-break: break-word;
-  white-space: normal;
-  line-height: 1.55;
-}
-
-.tracking-modal .info-row-details {
-  padding-top: 7px;
-  border-top: 1px solid #f0ebdf;
-}
-
 
 /* Shopee-style silk color picker */
 .silk-color-picker{padding:0 16px 16px}
@@ -3532,3 +3363,8 @@
 
 /* Use the store green for every product price. */
 .product-price,.detail-price,.hud-garment-price{color:var(--green)!important}
+
+/* Consultation-first responsive controls */
+.product-contact-panel .kakao-link { min-height: 52px; }
+.customizer-buttons-stack .kakao-link { width: 100%; }
+@media (max-width: 640px) { .product-contact-panel .kakao-link { font-size: 14px; } .site-footer { padding-bottom: max(80px, env(safe-area-inset-bottom)); } }

@@ -6,7 +6,6 @@ import '@fontsource-variable/noto-sans-kr';
 import type {Locale} from '../lib/types';
 import {text} from '../lib/i18n';
 import {settings} from '../lib/catalog';
-import FloatingWidgets from '../components/FloatingWidgets';
 import KakaoLink from '../components/KakaoLink';
 interface Props { lang:Locale; title?:string; description?:string; notFound?:boolean; }
 const { lang, title = 'Michelle Store', description, notFound = false } = Astro.props;
@@ -15,6 +14,7 @@ const fullTitle = title === 'Michelle Store'
   : `${title} | Michelle Store`;
 const fullDescription = description || text(lang, '미셸 스토어 - 프리미엄 수저우 실크 & 루비 실크 100% 맞춤 제작. 고객님의 신체 치수에 맞춰 정교하게 제작되는 오뜨 꾸뛰르 사이즈 맞춤 실크 컬렉션.', 'Michelle Store - Bespoke silk collection made with premium synthetic-blend fabric in Suzhou and Ruby ranges. Made to your unique measurements with personalized atelier tailoring.');
 const isNotFound = notFound === true;
+const noIndex = isNotFound || /\/(selections|proposal|restore)\/?$/.test(Astro.url.pathname);
 const path = isNotFound ? '/' : routePath(Astro.url.pathname).replace(/^\/(ko|en)(?=\/|$)/,'') || '/';
 const localizedPath = (locale: Locale) => sitePath(`/${locale}${path}`);
 const siteOrigin = Astro.site?.origin || 'https://michellestore.com';
@@ -31,7 +31,7 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
     <meta name="description" content={fullDescription} />
     <meta name="keywords" content={text(lang, '미셸 스토어, 사이즈 맞춤 실크, 수저우 실크, 루비 실크, 실크 드레스, 실크 블라우스, 맞춤 원피스, Michelle Store, 실크 슬립 드레스', 'Michelle Store, bespoke silk, made to measure silk, suzhou silk, ruby silk, custom silk dress, luxury silk tailoring')} />
     <meta name="author" content="Michelle Store" />
-    <meta name="robots" content={isNotFound ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="robots" content={noIndex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
     
     <!-- Canonical & Alternate Hreflang URLs (Google Multi-lingual SEO Standard) -->
     {!isNotFound && (
@@ -143,7 +143,7 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
         </div></div></div>
       <div class="footer-bottom"><span>© {new Date().getFullYear()} Michelle Store</span><span>{text(lang,'사이즈 맞춤 제작 · 최종 가격은 상담 후 안내','Made to measure · Final pricing confirmed in consultation')}</span><a href={sitePath(`/${lang}/privacy/`)}>{text(lang,'저장 정보 안내','Your saved information')}</a></div>
     </footer>
-    <FloatingWidgets lang={lang} kakaoUrl={settings.kakao} sheetId={settings.sheetId} orderApiUrl={settings.orderApiUrl} client:load />
+    <aside class="floating-action-dock" aria-label={text(lang,'빠른 상담','Quick consultation')}><KakaoLink href={settings.kakao} label={text(lang,'카카오톡 상담','Chat on KakaoTalk')} dock /></aside>
     <script>
       import {CART_KEY,parseCart} from '../lib/shop';
       function updateCount(){
@@ -151,7 +151,8 @@ const ogImageUrl = new URL(sitePath('/brand/michelle-logo.png'), siteOrigin).toS
       }
       updateCount();
       window.addEventListener('storage',updateCount);
-      window.addEventListener('michelle:cart-updated',updateCount);
+      window.addEventListener('michelle:cart',updateCount);
+      try { localStorage.removeItem('michelle_recent_orders'); } catch {}
 
       // Header Search Bar navigation and instant sync
       const headerSearchInput = document.getElementById('headerSearchInput') as HTMLInputElement | null;
