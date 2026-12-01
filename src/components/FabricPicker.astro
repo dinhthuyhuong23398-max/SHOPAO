@@ -1,0 +1,84 @@
+---
+import {getImage} from 'astro:assets';
+import {sourceImage} from '../lib/catalog';
+import {text} from '../lib/i18n';
+import type {Fabric,Locale,Product} from '../lib/types';
+interface Props { fabrics: Fabric[]; lang: Locale; product: Product; kakao: string }
+const {fabrics,lang,product,kakao}=Astro.props;
+const options=await Promise.all(fabrics.map(async f=>({...f, previews:await Promise.all(f.charts.map(async p=>({url:(await getImage({src:sourceImage(p),width:1400,format:'webp',quality:85})).src,thumb:(await getImage({src:sourceImage(p),width:480,format:'webp',quality:80})).src})))})));
+---
+<section class="fabric-picker" data-fabric-picker data-product={product.id} data-name={product.name[lang]} data-lang={lang}>
+  <header><span class="eyebrow">FABRIC ATELIER</span><h2>{text(lang,'원단과 컬러 선택','Choose fabric & color')}</h2><p>{text(lang,'원단과 컬러를 선택하고 상담 내용을 복사해 주세요.','Explore the fabrics, choose a shade and copy your selection for consultation.')}</p></header>
+  <fieldset><legend>01 · {text(lang,'원단 종류','Fabric type')}</legend>
+    <div class="fabric-tabs">{options.map((f,i)=><label><input type="radio" name="fabric-picker-type" value={f.id} checked={i===0}/><span><strong>{f.name[lang]}</strong><small>{f.colors.length} {text(lang,'컬러','colors')}</small></span></label>)}</div>
+  </fieldset>
+  {options.map((f,i)=><div data-fabric-panel={f.id} hidden={i!==0}>
+    <p class="fabric-description">{f.description[lang]}</p>
+    <details class="fabric-chart"><summary>{text(lang,'실제 원단 컬러 차트 보기','View fabric sample charts')}</summary><div class="fabric-chart-grid">{f.previews.map((p,j)=><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.thumb} alt={f.name[lang]+' '+(j+1)} loading="lazy" decoding="async"/><span>{text(lang,'확대','Enlarge')} ↗</span></a>)}</div></details>
+    <fieldset><legend>02 · {text(lang,'컬러 선택','Choose color')}</legend><div class="fabric-swatches">{f.colors.map(c=><label title={c.code+' · '+c.name[lang]}><input type="radio" name={'shade-'+f.id} value={c.id} data-code={c.code} data-name={c.name[lang]} data-hex={c.hex}/><span class="swatch-chip" style={'--shade:'+c.hex}></span><span class="swatch-code">{c.code}</span><span class="swatch-name">{c.name[lang]}</span></label>)}</div></fieldset>
+  </div>)}
+  <div class="fabric-selection" aria-live="polite"><span class="selection-preview" data-preview></span><div><small>{text(lang,'선택한 원단 및 컬러','Your fabric & color')}</small><strong data-selection>{text(lang,'컬러를 선택해 주세요','Choose a color')}</strong></div></div>
+  <p class="fabric-disclaimer">{text(lang,'화면의 색상은 실제 원단과 다를 수 있습니다. 제품 사진은 선택한 색상으로 변경되지 않습니다.','Screen colors are approximate. The product photo does not change with your selection.')}</p>
+  <button type="button" class="button secondary full-width" data-copy disabled>{text(lang,'선택 내용 복사','Copy selection')}</button>
+  <p data-copy-status role="status"></p>
+  <a class="kakao-link full-width" href={kakao} target="_blank" rel="noopener noreferrer">{text(lang,'카카오톡 상담하기','Consult on KakaoTalk')} ↗</a>
+</section>
+<script>
+document.querySelectorAll<HTMLElement>('[data-fabric-picker]').forEach(root=>{
+ const ko=root.dataset.lang==='ko';
+ const output=root.querySelector<HTMLElement>('[data-selection]')!;
+ const preview=root.querySelector<HTMLElement>('[data-preview]')!;
+ const copy=root.querySelector<HTMLButtonElement>('[data-copy]')!;
+ const status=root.querySelector<HTMLElement>('[data-copy-status]')!;
+ let message='';
+ function update(){
+  const fabric=root.querySelector<HTMLInputElement>('input[name="fabric-picker-type"]:checked');
+  root.querySelectorAll<HTMLElement>('[data-fabric-panel]').forEach(p=>p.hidden=p.dataset.fabricPanel!==fabric?.value);
+  const panel=Array.from(root.querySelectorAll<HTMLElement>('[data-fabric-panel]')).find(p=>!p.hidden);
+  const shade=panel?.querySelector<HTMLInputElement>('input:checked');
+  const name=fabric?.closest('label')?.querySelector('strong')?.textContent||'';
+  output.textContent=name+' · '+(shade?shade.dataset.code+' '+shade.dataset.name:ko?'컬러 선택':'Choose a color');
+  preview.style.background=shade?.dataset.hex||'transparent';
+  copy.disabled=!shade;
+  message=shade?[root.dataset.product+' · '+root.dataset.name,name,shade.dataset.code+' · '+shade.dataset.name,location.href].join('\n'):'';
+  status.textContent='';
+ }
+ root.addEventListener('change',update);
+ copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(message);status.textContent=ko?'복사했어요. 카카오톡에 붙여넣어 주세요.':'Copied. Paste into KakaoTalk.';}catch{status.textContent=message;}});
+ update();
+});
+</script>
+<style>
+.fabric-picker{margin:24px 0;padding:22px;border:1px solid var(--line);background:#fff;min-width:0}
+.fabric-picker h2{font-size:clamp(20px,2vw,26px);margin:8px 0}
+.fabric-picker p{font-size:13px;line-height:1.65;color:var(--muted)}
+.fabric-picker fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+.fabric-picker legend{font-weight:650;font-size:13px;margin-bottom:10px}
+.fabric-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fabric-tabs label,.fabric-swatches label{position:relative;cursor:pointer;min-width:0}
+.fabric-picker input{position:absolute;opacity:0;width:1px;height:1px}
+.fabric-tabs label>span{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid var(--line);border-radius:8px}
+.fabric-tabs small{font-size:11px;color:var(--muted)}
+.fabric-tabs input:checked+span{border:2px solid var(--green);padding:11px;background:#f0f2e9}
+.fabric-picker input:focus-visible+span{outline:2px solid var(--green);outline-offset:3px}
+.fabric-picker [hidden]{display:none!important}
+.fabric-chart{border:1px solid var(--line);padding:10px;border-radius:6px}
+.fabric-chart summary{cursor:pointer;font-size:13px;font-weight:600}
+.fabric-chart-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.fabric-chart-grid a{font-size:11px;text-align:center}
+.fabric-chart-grid img{width:100%;aspect-ratio:1;object-fit:contain;background:#f6f5f1}
+.fabric-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.fabric-swatches label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:5px;border:1px solid var(--line);border-radius:7px}
+.fabric-swatches label:has(input:checked){border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#f0f2e9}
+.swatch-chip{display:block;width:100%;height:42px;border:1px solid #0002;border-radius:4px;background:var(--shade)}
+.swatch-code{font-size:12px;font-weight:700}
+.swatch-name{font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+.fabric-selection{display:flex;align-items:center;gap:12px;padding:12px;background:#f1f2eb;border-radius:8px}
+.selection-preview{width:44px;height:44px;border:1px solid #0002;border-radius:6px;flex:none}
+.fabric-selection small,.fabric-selection strong{display:block}
+.fabric-selection small{font-size:11px;margin-bottom:4px}
+.fabric-selection strong{font-size:13px}
+.fabric-picker [data-copy-status]{white-space:pre-wrap;overflow-wrap:anywhere}
+.fabric-picker .kakao-link{width:100%;justify-content:center}
+@media(max-width:640px){.fabric-picker{padding:14px;margin:18px 0}.fabric-swatches{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}.swatch-chip{height:40px}.fabric-tabs label>span{min-height:56px}.fabric-picker .button{min-height:48px}}
+</style>
