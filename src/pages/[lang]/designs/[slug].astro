@@ -3,11 +3,12 @@ import {sitePath} from '../../../lib/paths';
 import Layout from '../../../layouts/Layout.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import DesignPosts from '../../../components/DesignPosts.astro';
+import FabricPicker from '../../../components/FabricPicker.astro';
 import KakaoLink from '../../../components/KakaoLink';
 import {getCatalog,designs,settings} from '../../../lib/catalog';
 import {priceLabel} from '../../../lib/shop';
 import {text,locales,categoryNames} from '../../../lib/i18n';
-import type {Locale} from '../../../lib/types';
+import type {Locale,Fabric} from '../../../lib/types';
 export function getStaticPaths(){return locales.flatMap(lang=>designs.map(design=>({params:{lang,slug:design.slug}})));}
 const lang=Astro.params.lang as Locale;
 const catalog=await getCatalog();
@@ -17,7 +18,7 @@ const pName = product.name[lang] || product.name.en || product.name.ko;
 const pDesc = product.description[lang] || product.description.en || product.description.ko;
 const catName = categoryNames[product.category]?.[lang] || categoryNames[product.category]?.en;
 const isLinen = product.slug.includes('linen') || ['ml-31', 'ml-32', 'ml-33', 'ml-34'].includes(product.id.toLowerCase());
-const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => fabric.id === id)).filter(Boolean);
+const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => fabric.id === id)).filter((fabric): fabric is Fabric => Boolean(fabric));
 ---
 <Layout lang={lang} title={pName} description={pDesc}>
   <!-- Schema.org Product & BreadcrumbList Structured Data for Google Rich Snippets -->
@@ -131,13 +132,14 @@ const productFabrics = product.fabrics.map(id => catalog.fabrics.find(fabric => 
           <div><dt>{text(lang, '가격', 'Price')}</dt><dd>{priceLabel(product, lang)}</dd></div>
         </dl>
       </section>
-      <section class="product-contact-panel" aria-label={text(lang, '문의하기', 'Contact Michelle')}>
+      {!isLinen && <FabricPicker fabrics={productFabrics} lang={lang} product={product} kakao={settings.kakao} />}
+      {isLinen && <section class="product-contact-panel" aria-label={text(lang, '문의하기', 'Contact Michelle')}>
         <div class="product-contact-heading">
           <span class="eyebrow">{text(lang, '상담 채널', 'CONTACT CHANNELS')}</span>
           <p>{text(lang, '사이즈, 컬러와 제작 가능 여부를 미셸에게 직접 상담해 주세요.', 'Ask Michelle directly about sizing, color and availability.')}</p>
         </div>
         <KakaoLink href={settings.kakao} label={text(lang, '카카오톡 상담', 'Chat on KakaoTalk')} fullWidth />
-      </section>
+      </section>}
       <details class="product-details">
         <summary>{isLinen ? text(lang, '린넨 기성복 사이즈 & 관리 안내', 'Ready-to-wear size & care guide') : text(lang,'사이즈 맞춤 제작 안내','Made-to-measure details')} <span>+</span></summary>
         <p>{isLinen ? text(lang,
