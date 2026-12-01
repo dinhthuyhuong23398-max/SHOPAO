@@ -5,7 +5,7 @@ import {text} from '../lib/i18n';
 import type {Fabric,Locale,Product} from '../lib/types';
 interface Props { fabrics: Fabric[]; lang: Locale; product: Product; kakao: string }
 const {fabrics,lang,product,kakao}=Astro.props;
-const options=await Promise.all(fabrics.map(async f=>({...f, previews:await Promise.all(f.charts.map(async p=>({url:(await getImage({src:sourceImage(p),width:1400,format:'webp',quality:85})).src,thumb:(await getImage({src:sourceImage(p),width:480,format:'webp',quality:80})).src})))})));
+const options=await Promise.all(fabrics.map(async f=>{const src=sourceImage(`assets/fabrics/${f.id}/chart-ko.jpg`);const [small,large]=await Promise.all([getImage({src,width:900,format:'webp',quality:90}),getImage({src,width:2048,format:'webp',quality:95})]);return {...f,chart:{small:small.src,large:large.src,original:src.src,width:src.width,height:src.height}};}));
 ---
 <section class="fabric-picker" data-fabric-picker data-product={product.id} data-name={product.name[lang]} data-lang={lang}>
   <header><span class="eyebrow">FABRIC ATELIER</span><h2>{text(lang,'원단과 컬러 선택','Choose fabric & color')}</h2><p>{text(lang,'원단과 컬러를 선택하고 상담 내용을 복사해 주세요.','Explore the fabrics, choose a shade and copy your selection for consultation.')}</p></header>
@@ -14,8 +14,12 @@ const options=await Promise.all(fabrics.map(async f=>({...f, previews:await Prom
   </fieldset>
   {options.map((f,i)=><div data-fabric-panel={f.id} hidden={i!==0}>
     <p class="fabric-description">{f.description[lang]}</p>
-    <details class="fabric-chart"><summary>{text(lang,'실제 원단 컬러 차트 보기','View fabric sample charts')}</summary><div class="fabric-chart-grid">{f.previews.map((p,j)=><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.thumb} alt={f.name[lang]+' '+(j+1)} loading="lazy" decoding="async"/><span>{text(lang,'확대','Enlarge')} ↗</span></a>)}</div></details>
-    <fieldset><legend>02 · {text(lang,'컬러 선택','Choose color')}</legend><div class="fabric-swatches">{f.colors.map(c=><label title={c.code+' · '+c.name[lang]}><input type="radio" name={'shade-'+f.id} value={c.id} data-code={c.code} data-name={c.name[lang]} data-hex={c.hex}/><span class="swatch-chip" style={'--shade:'+c.hex}></span><span class="swatch-code">{c.code}</span><span class="swatch-name">{c.name[lang]}</span></label>)}</div></fieldset>
+    <figure class="official-chart">
+      <figcaption><strong>{text(lang,'공식 원단 컬러차트','Official fabric color chart')}</strong><span>2048px · {text(lang,'실제 원단 사진','Fabric photography')}</span></figcaption>
+      <a href={f.chart.original} target="_blank" rel="noopener noreferrer" class="official-chart-image"><img src={f.chart.small} srcset={f.chart.small+' 900w, '+f.chart.large+' 2048w'} sizes="(max-width: 700px) 90vw, 560px" width={f.chart.width} height={f.chart.height} alt={f.name[lang]+' '+text(lang,'공식 컬러차트','official color chart')} loading="lazy" decoding="async"/></a>
+      <a class="chart-original" href={f.chart.original} target="_blank" rel="noopener noreferrer">{text(lang,'원본 확대 보기','View full-resolution chart')} ↗</a>
+    </figure>
+    <fieldset class="shade-field"><legend>02 · {text(lang,'차트의 컬러 코드 선택','Select a color code from the chart')}</legend><div class="shade-codes">{f.colors.map(c=><label title={c.code+' · '+c.name[lang]}><input type="radio" name={'shade-'+f.id} value={c.id} data-code={c.code} data-name={c.name[lang]}/><span><strong>{c.code}</strong><small>{c.name[lang]}</small></span></label>)}</div></fieldset>
   </div>)}
   <div class="fabric-selection" aria-live="polite"><span class="selection-preview" data-preview></span><div><small>{text(lang,'선택한 원단 및 컬러','Your fabric & color')}</small><strong data-selection>{text(lang,'컬러를 선택해 주세요','Choose a color')}</strong></div></div>
   <p class="fabric-disclaimer">{text(lang,'화면의 색상은 실제 원단과 다를 수 있습니다. 제품 사진은 선택한 색상으로 변경되지 않습니다.','Screen colors are approximate. The product photo does not change with your selection.')}</p>
@@ -38,7 +42,7 @@ document.querySelectorAll<HTMLElement>('[data-fabric-picker]').forEach(root=>{
   const shade=panel?.querySelector<HTMLInputElement>('input:checked');
   const name=fabric?.closest('label')?.querySelector('strong')?.textContent||'';
   output.textContent=name+' · '+(shade?shade.dataset.code+' '+shade.dataset.name:ko?'컬러 선택':'Choose a color');
-  preview.style.background=shade?.dataset.hex||'transparent';
+  preview.textContent=shade?.dataset.code||'—';
   copy.disabled=!shade;
   message=shade?[root.dataset.product+' · '+root.dataset.name,name,shade.dataset.code+' · '+shade.dataset.name,location.href].join('\n'):'';
   status.textContent='';
@@ -81,4 +85,18 @@ document.querySelectorAll<HTMLElement>('[data-fabric-picker]').forEach(root=>{
 .fabric-picker [data-copy-status]{white-space:pre-wrap;overflow-wrap:anywhere}
 .fabric-picker .kakao-link{width:100%;justify-content:center}
 @media(max-width:640px){.fabric-picker{padding:14px;margin:18px 0}.fabric-swatches{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px}.swatch-chip{height:40px}.fabric-tabs label>span{min-height:56px}.fabric-picker .button{min-height:48px}}
+
+.official-chart{margin:18px 0;background:#faf9f6;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.official-chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:12px;font-size:13px}
+.official-chart figcaption span{font-size:11px;color:var(--muted)}
+.official-chart-image{display:block;background:white}
+.official-chart-image img{display:block;width:100%;height:auto;object-fit:contain}
+.chart-original{display:block;padding:12px;text-align:center;font-size:13px;font-weight:600;border-top:1px solid var(--line)}
+.shade-codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.shade-codes label{position:relative;cursor:pointer;min-width:0}
+.shade-codes label>span{display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:center;min-height:60px;padding:8px 5px;border:1px solid var(--line);border-radius:6px}
+.shade-codes strong{font-size:14px}.shade-codes small{font-size:11px;overflow-wrap:anywhere}
+.shade-codes input:checked+span{background:#e8ede2;border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.selection-preview{display:grid;place-items:center;background:white;font-weight:700}
+@media(max-width:640px){.shade-codes{grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:6px}.shade-codes label>span{min-height:58px}.official-chart figcaption{padding:10px}.chart-original{min-height:44px}}
 </style>
