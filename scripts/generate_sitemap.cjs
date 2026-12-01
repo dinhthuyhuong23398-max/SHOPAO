@@ -2,14 +2,11 @@ const fs = require('fs');
 const path = require('path');
 
 const DOMAIN = 'https://michellestore.com';
-const TODAY = new Date().toISOString().split('T')[0];
 
 const staticPages = [
   { path: '', priority: '1.0', changefreq: 'daily' },
   { path: 'fabrics', priority: '0.9', changefreq: 'weekly' },
   { path: 'pet-portraits', priority: '0.8', changefreq: 'monthly' },
-  { path: 'selections', priority: '0.8', changefreq: 'weekly' },
-  { path: 'proposal', priority: '0.8', changefreq: 'weekly' },
   { path: 'privacy', priority: '0.3', changefreq: 'monthly' }
 ];
 
@@ -35,7 +32,6 @@ for (const page of staticPages) {
     loc: koUrl,
     koUrl,
     enUrl,
-    lastmod: TODAY,
     changefreq: page.changefreq,
     priority: page.priority
   });
@@ -44,7 +40,6 @@ for (const page of staticPages) {
     loc: enUrl,
     koUrl,
     enUrl,
-    lastmod: TODAY,
     changefreq: page.changefreq,
     priority: page.priority
   });
@@ -59,7 +54,6 @@ for (const design of designs) {
     loc: koUrl,
     koUrl,
     enUrl,
-    lastmod: TODAY,
     changefreq: 'weekly',
     priority: '0.8'
   });
@@ -68,7 +62,6 @@ for (const design of designs) {
     loc: enUrl,
     koUrl,
     enUrl,
-    lastmod: TODAY,
     changefreq: 'weekly',
     priority: '0.8'
   });
@@ -86,7 +79,6 @@ for (const entry of urlEntries) {
   xml += `    <xhtml:link rel="alternate" hreflang="ko" href="${entry.koUrl}" />\n`;
   xml += `    <xhtml:link rel="alternate" hreflang="en" href="${entry.enUrl}" />\n`;
   xml += `    <xhtml:link rel="alternate" hreflang="x-default" href="${entry.koUrl}" />\n`;
-  xml += `    <lastmod>${entry.lastmod}</lastmod>\n`;
   xml += `    <changefreq>${entry.changefreq}</changefreq>\n`;
   xml += `    <priority>${entry.priority}</priority>\n`;
   xml += `  </url>\n`;
